@@ -1,0 +1,18 @@
+[
+  {
+    "slug": "industrialguard-ai",
+    "sha256": "67b48a769f5111364976dc9d23bcd6ccbf83dc9465b2d047b6c2e56e88ea84a4"
+  },
+  {
+    "slug": "enertwin-ai",
+    "sha256": "d7b97a0a328a835a15b9ae1394028c7d6608141255d286e0e871a3fef173f3e3"
+  },
+  {
+    "slug": "creditrisk-ai",
+    "sha256": "26a088b79b23c3d976f53e7d90ae4917c911caf89274f26da629888ff8993768"
+  },
+  {
+    "slug": "actuarylab-ai",
+    "sha256": "90154ff8487eab3ac1356e5299ff444462ad4c40d35e2e6d966c435e571390c5"
+  }
+]

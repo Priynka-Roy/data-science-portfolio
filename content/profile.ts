@@ -16,7 +16,7 @@ export const profile = {
   intro: "I apply statistical modeling, machine learning, and data analytics to solve complex problems and support informed decisions. My work combines rigorous analysis, predictive modeling, and practical application development, with a focus on reliable, interpretable, and actionable results.",
   about: [
     "My work is grounded in statistical reasoning, data analysis, and quantitative problem-solving. I use statistical and machine learning methods to investigate complex data, evaluate models, and turn analytical findings into practical insights.",
-    "I have developed end-to-end portfolio applications across industrial monitoring, energy optimization, credit risk, and insurance analytics. These projects have strengthened my experience in predictive modeling, statistical validation, uncertainty analysis, simulation, and analytical communication.",
+    "I have developed end-to-end portfolio applications across industrial monitoring, energy optimization, credit risk, insurance analytics, clinical survival analysis, and airline business intelligence. These projects have strengthened my experience in predictive modeling, statistical validation, uncertainty analysis, simulation, and analytical communication.",
     "I also work with modern AI-assisted development tools and prompt-driven workflows to accelerate research, prototyping, and application development, while emphasizing clear requirements, analytical validation, and reproducible results.",
   ],
   interests: ["Statistical modeling", "Data analytics", "Machine learning", "Quantitative problem-solving"],
@@ -31,11 +31,11 @@ export const profile = {
 
 export const skillGroups: SkillGroup[] = [
   { title: "Programming & Computing", items: ["Python", "R", "SQL (Basic)", "pandas", "NumPy", "SPSS"] },
-  { title: "Data Preparation & Analytics", items: ["Data cleaning", "Exploratory data analysis", "Feature engineering", "Data preprocessing", "Data validation", "Data integration", "Data preparation pipelines"] },
-  { title: "Statistics & Predictive Modeling", items: ["Statistical inference", "Regression analysis", "Generalized linear models", "Time-series forecasting", "Probability calibration", "Bootstrap inference", "Statistical model validation"] },
+  { title: "Data Preparation & Analytics", items: ["Data cleaning", "Exploratory data analysis", "Feature engineering", "Data preprocessing", "Data validation", "Data integration", "Data preparation pipelines", "Data modeling", "Business intelligence"] },
+  { title: "Statistics & Predictive Modeling", items: ["Statistical inference", "Regression analysis", "Generalized linear models", "Time-series forecasting", "Probability calibration", "Bootstrap inference", "Statistical model validation", "Survival analysis", "Cox regression"] },
   { title: "Machine Learning", items: ["scikit-learn", "Supervised learning", "Unsupervised learning", "Gradient boosting", "Anomaly detection", "Explainable AI", "Model evaluation"] },
   { title: "Optimization & Quantitative Risk", items: ["Linear programming", "Scenario analysis", "Monte Carlo simulation", "Credit risk analytics", "Insurance pricing", "Portfolio risk analysis"] },
-  { title: "Visualization & Development Tools", items: ["Power BI", "Power Query", "DAX", "Plotly", "Streamlit", "Microsoft Excel", "Git", "GitHub"] },
+  { title: "Visualization & Development Tools", items: ["Power BI", "Power Query", "DAX", "Plotly", "Streamlit", "Shiny", "Microsoft Excel", "Git", "GitHub"] },
 ];
 
 export const education: Education[] = [

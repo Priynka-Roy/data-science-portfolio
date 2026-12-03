@@ -1,0 +1,38 @@
+[
+  {
+    "source": "Clinical-Survival-Analysis-and-Prognostic-Modeling/artifacts/app_overview.jpg",
+    "output": "public/images/survivalcare.webp",
+    "width": 1265,
+    "height": 712,
+    "source_sha256": "1c42f53e11ec99f452583b1ea817cac24843bbf8d70061c14ef8d5865827afdd",
+    "source_bytes": 69722,
+    "output_bytes": 48050
+  },
+  {
+    "source": "Clinical-Survival-Analysis-and-Prognostic-Modeling/artifacts/app_survival.jpg",
+    "output": "public/images/survivalcare-analysis.webp",
+    "width": 1265,
+    "height": 712,
+    "source_sha256": "8bdd6f15625edd4a600a816dbd161de46b165dfc13af04448292d5e0ea0d9739",
+    "source_bytes": 83511,
+    "output_bytes": 59864
+  },
+  {
+    "source": "Airline-Operations-and-Flight-Delay-Analytics/screenshots/01-executive-overview.png",
+    "output": "public/images/aeroinsight-bi.webp",
+    "width": 1280,
+    "height": 672,
+    "source_sha256": "d78e9efc57de72e34a36525736e62162383b7a8b452a426b4dcf4009d9c9cf8c",
+    "source_bytes": 98158,
+    "output_bytes": 68068
+  },
+  {
+    "source": "Airline-Operations-and-Flight-Delay-Analytics/screenshots/03-airport-route-intelligence.png",
+    "output": "public/images/aeroinsight-routes.webp",
+    "width": 1280,
+    "height": 672,
+    "source_sha256": "2de4b34a8cf3f791e10614614d6a6aec00f6fc2aefda7506a9978091bfbd2c7f",
+    "source_bytes": 92444,
+    "output_bytes": 64248
+  }
+]
