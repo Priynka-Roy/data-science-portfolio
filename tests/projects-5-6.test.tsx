@@ -19,7 +19,7 @@ vi.mock("next/image", () => ({
 
 const expected = [
   { slug: "survivalcare", name: "SurvivalCare", repo: "Clinical-Survival-Analysis-and-Prognostic-Modeling", live: "https://survivalcare-priynka-roy.streamlit.app/" },
-  { slug: "aeroinsight-bi", name: "AeroInsight BI", repo: "Airline-Operations-and-Flight-Analytics", live: "https://aeroinsight-priynka-roy.streamlit.app/" },
+  { slug: "aeroinsight-bi", name: "AeroInsight BI", repo: "Airline-Operations-and-Flight-Analytics", live: "https://app.powerbi.com/groups/me/reports/b063b455-0360-40f8-b92c-4eeaa0944c86/overview?experience=power-bi" },
 ];
 
 describe("Source-backed expansion to six projects", () => {
@@ -92,21 +92,22 @@ describe("Source-backed expansion to six projects", () => {
   it("retains airline denominator contracts and distinguishes native BI from its companion", () => {
     const aviation = projects.find(p=>p.slug==="aeroinsight-bi")!;
     const text = JSON.stringify(aviation);
-    for (const phrase of ["7,001,619", "102,876", "19,258", "6,879,484", "5,344,846", "77.69%", "34", "240", "Power Query", "DAX", "star-schema", "Reporting Carrier", "Marketing Carrier", "One completed flight", "exactly 15 minutes", "not host a native PBIX report", "not evidence of Power BI Service publication"]) {
+    for (const phrase of ["7,001,619", "102,876", "19,258", "6,879,484", "5,344,846", "77.69%", "34", "240", "Power Query", "DAX", "star-schema", "Reporting Carrier", "Marketing Carrier", "One completed flight", "exactly 15 minutes", "not host a native PBIX report", "published native Power BI Service report", "Microsoft sign-in and report access may be required"]) {
       expect(text).toContain(phrase);
     }
     expect(aviation.card.tags[0]).toBe("Power BI");
     expect(text).not.toContain("Airline-Operations-and-Flight-Delay-Analytics");
   });
 
-  it("ships compact authentic image copies with unchanged source dimensions", () => {
+  it("ships authentic lossless previews with documented capture dimensions", () => {
     const manifest = JSON.parse(readFileSync("docs/PROJECTS_5_6_IMAGES.json", "utf8")) as {output:string; width:number; height:number; source_bytes:number; output_bytes:number}[];
     expect(manifest).toHaveLength(4);
     for (const image of manifest) {
       expect(existsSync(image.output)).toBe(true);
-      expect(image.width / image.height).toBeGreaterThan(1.7);
-      expect(image.width / image.height).toBeLessThan(2);
-      expect(image.output_bytes).toBeLessThan(image.source_bytes);
+      expect(image.width).toBeGreaterThanOrEqual(1200);
+      expect(image.height).toBeGreaterThan(600);
+      expect(image.output_bytes).toBeGreaterThan(10000);
+      expect(readFileSync(image.output).length).toBe(image.output_bytes);
     }
   });
 });

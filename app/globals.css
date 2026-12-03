@@ -1306,7 +1306,7 @@ svg {
 .not-found .button {
   margin-top: 28px;
 }
-@media (min-width: 1440px) {
+@media (min-width: 1024px) {
   .project-section > .container {
   max-width: 1320px;
 }
