@@ -1,38 +1,55 @@
 [
   {
-    "source": "Clinical-Survival-Analysis-and-Prognostic-Modeling/artifacts/app_overview.jpg",
+    "source": "survival-analysis.jpg",
     "output": "public/images/survivalcare.webp",
-    "width": 1265,
-    "height": 712,
-    "source_sha256": "1c42f53e11ec99f452583b1ea817cac24843bbf8d70061c14ef8d5865827afdd",
-    "source_bytes": 69722,
-    "output_bytes": 48050
+    "width": 1264,
+    "height": 711,
+    "source_sha256": "3500f2a4cea26e4d91b5371858288ae385ec951a06c05653616307170323d110",
+    "source_bytes": 152601,
+    "output_bytes": 224622,
+    "crop": [
+      0,
+      215,
+      1264,
+      926
+    ],
+    "description": "Fresh local R Shiny survival explorer; crop focuses on controls and the complete survival plot.",
+    "captured": "2026-12-03"
   },
   {
-    "source": "Clinical-Survival-Analysis-and-Prognostic-Modeling/artifacts/app_survival.jpg",
+    "source": "survival-analysis.jpg",
     "output": "public/images/survivalcare-analysis.webp",
-    "width": 1265,
-    "height": 712,
-    "source_sha256": "8bdd6f15625edd4a600a816dbd161de46b165dfc13af04448292d5e0ea0d9739",
-    "source_bytes": 83511,
-    "output_bytes": 59864
+    "width": 1264,
+    "height": 1539,
+    "source_sha256": "3500f2a4cea26e4d91b5371858288ae385ec951a06c05653616307170323d110",
+    "source_bytes": 152601,
+    "output_bytes": 447460,
+    "crop": null,
+    "description": "Fresh full-page local R Shiny survival explorer, with original analysis outputs.",
+    "captured": "2026-12-03"
   },
   {
-    "source": "Airline-Operations-and-Flight-Delay-Analytics/screenshots/01-executive-overview.png",
+    "source": "aero-overview.png",
     "output": "public/images/aeroinsight-bi.webp",
-    "width": 1280,
-    "height": 672,
-    "source_sha256": "d78e9efc57de72e34a36525736e62162383b7a8b452a426b4dcf4009d9c9cf8c",
-    "source_bytes": 98158,
-    "output_bytes": 68068
+    "width": 2400,
+    "height": 1517,
+    "source_sha256": "e71781a84e783dea0cb9d8966831fd14df99f2f5f87e563f6c39de91e4facc34",
+    "source_bytes": 198364,
+    "output_bytes": 72816,
+    "crop": null,
+    "description": "Power BI Service native PDF export, page 1, rendered at 2400 pixels with Poppler.",
+    "captured": "2026-12-03"
   },
   {
-    "source": "Airline-Operations-and-Flight-Delay-Analytics/screenshots/03-airport-route-intelligence.png",
+    "source": "aero-routes.png",
     "output": "public/images/aeroinsight-routes.webp",
-    "width": 1280,
-    "height": 672,
-    "source_sha256": "2de4b34a8cf3f791e10614614d6a6aec00f6fc2aefda7506a9978091bfbd2c7f",
-    "source_bytes": 92444,
-    "output_bytes": 64248
+    "width": 2400,
+    "height": 1517,
+    "source_sha256": "b793bcb928da3bf3825edae7e7a3ef2308df15fa453877f3836bfeab664901e0",
+    "source_bytes": 212077,
+    "output_bytes": 68940,
+    "crop": null,
+    "description": "Power BI Service native PDF export, page 3, rendered at 2400 pixels with Poppler.",
+    "captured": "2026-12-03"
   }
 ]

@@ -490,7 +490,7 @@ export const projects: Project[] = [
       technologies: ["R", "survival", "ggplot2", "Shiny", "bslib", "renv", "Python", "Streamlit"],
     },
     image: "/images/survivalcare.webp",
-    imageAlt: "Authentic SurvivalCare R Shiny overview showing 686 historical patients, 299 recurrence or death events, 387 censored observations and the data audit",
+    imageAlt: "Authentic SurvivalCare R Shiny survival explorer showing the Kaplan–Meier recurrence-free survival curve, censoring marks, 95% confidence limits and analysis controls",
     tags: ["R", "Survival analysis", "Cox regression", "Monte Carlo", "Shiny", "Streamlit"],
     highlights: ["686 historical patients with audited follow-up", "Survival estimates with explicit censoring and uncertainty", "Cox diagnostics and reproducible interval reliability experiments"],
     github: survivalCare,
@@ -596,11 +596,11 @@ export const projects: Project[] = [
       technologies: ["Power BI Desktop", "Power Query M", "DAX", "Data modeling", "Python", "Streamlit"],
     },
     image: "/images/aeroinsight-bi.webp",
-    imageAlt: "Authentic AeroInsight BI Power BI Desktop executive overview with annual flight KPIs, monthly punctuality and reporting-carrier comparisons",
+    imageAlt: "Authentic AeroInsight BI Power BI Service executive overview with annual flight KPIs, monthly punctuality and reporting-carrier comparisons",
     tags: ["Power BI", "Power Query", "DAX", "Star schema", "Business intelligence", "Streamlit"],
     highlights: ["7,001,619 official 2025 reporting-carrier flight records", "34 explicit DAX measures across five report pages", "240 production reconciliation, integrity, and ranking checks"],
     github: aeroInsight,
-    live: "https://aeroinsight-priynka-roy.streamlit.app/",
+    live: "https://app.powerbi.com/groups/me/reports/b063b455-0360-40f8-b92c-4eeaa0944c86/overview?experience=power-bi",
     sections: [
       {
         title: "The airline operations question",
@@ -635,8 +635,8 @@ export const projects: Project[] = [
         paragraphs: ["The five primary pages are Executive overview, Airline performance, Airport & route intelligence, Delay & disruption, and Operational trends. Native slicers, cards, charts, and tables connect flight volume to punctuality and disruption. Two hidden helpers provide directed-route drill-through and a punctuality tooltip.", "Airline and airport comparisons keep eligible-flight denominators visible. Minimum-volume controls reduce the risk of emphasizing tiny groups, but do not adjust for route mix, seasonality, or operating conditions. Native interaction evidence includes January filtering, airport reset behavior, and ABE → BNA route drill-through with 67 flights. Other interaction definitions should not be mistaken for exhaustively tested behavior."],
         visual: {
           src: "/images/aeroinsight-routes.webp",
-          alt: "Authentic AeroInsight BI Power BI Desktop airport and directed-route intelligence page with airport filters, rankings and route performance tables",
-          caption: "Native Power BI Desktop report: airport and route intelligence. The public Streamlit companion serves audited aggregates rather than hosting this native report.",
+          alt: "Authentic AeroInsight BI Power BI Service airport and directed-route intelligence page with airport filters, rankings and route performance tables",
+          caption: "Published native Power BI report: airport and route intelligence, rendered from its Power BI Service PDF export. The separate Streamlit companion serves audited aggregates.",
         },
       },
       {
@@ -657,8 +657,8 @@ export const projects: Project[] = [
         paragraphs: ["The populated native model passed 201 annual, monthly, and carrier reconciliation checks plus 39 integrity, control, and ranking checks: 240 production checks in total. Evidence covers dimension uniqueness, foreign-key coverage, independent parameters, empty denominators, carrier ranks, and route metrics against independently audited aggregates.", "These executed checks support consistency of this implementation. They are not independent external certification or validation of future operational outcomes. Tooltip hover, conditional cell colors, every page reset, and controlled full-refresh/latency benchmarks were not all verified, as the source status record explains."],
       },
       {
-        title: "Native Power BI and a public Streamlit companion",
-        paragraphs: ["Power BI Desktop, Power Query M, the star-schema semantic model, and DAX form the primary project. The Python Streamlit companion makes the audited reference aggregates publicly explorable without downloading the multi-gigabyte raw sources or installing Power BI.", "The live-app button opens the Streamlit companion. It does not host a native PBIX report and is not evidence of Power BI Service publication. Companion controls apply to the individual aggregate view; they do not offer arbitrary joint month, airline, and airport filtering. The native report retains its richer model-based filtering architecture."],
+        title: "Published Power BI report and a public Streamlit companion",
+        paragraphs: ["Power BI Desktop, Power Query M, the star-schema semantic model, and DAX form the primary project. The Python Streamlit companion makes the audited reference aggregates publicly explorable without downloading the multi-gigabyte raw sources or installing Power BI.", "The live-app button opens the published native Power BI Service report. Microsoft sign-in and report access may be required. The separate public Streamlit companion does not host a native PBIX report. Companion controls apply to the individual aggregate view; they do not offer arbitrary joint month, airline, and airport filtering. The native report retains its richer model-based filtering architecture."],
       },
     ],
     results: [
@@ -667,7 +667,7 @@ export const projects: Project[] = [
       { value: "34", label: "Explicit DAX measures", note: "Five primary Power BI pages; 240 production reconciliation, integrity, and ranking checks." },
     ],
     architecture: ["Twelve official BTS source archives with schema, hash, and retrieval evidence", "Power Query M ingestion, transformation, and record validation", "Flight fact, four dimensions, and independent minimum-volume/Top-N parameters", "34 explicit DAX measures and five native Power BI report pages", "Independent source aggregates and 240 production reconciliation/integrity/rank checks", "Python Streamlit companion serving committed aggregates for public exploration"],
-    limitations: ["Historical calendar-2025 US Reporting Carrier records do not cover every airline or every flight globally; Reporting Carrier and Marketing Carrier populations differ.", "Airlines, airports, and routes have different operating contexts. Comparisons need eligible-volume context and are not causal or risk-adjusted rankings.", "Reported delay categories describe attributed minutes, not independent causal proof. Missing arrival delay is excluded from punctuality rather than imputed as zero.", "There is no verified prior-year baseline, real-time feed, flight-delay prediction model, implemented intervention, measured cost saving, or demonstrated operational improvement.", "The public application is a Streamlit companion using audited aggregates, not a native PBIX host. No Power BI Service publication is claimed.", "Documented native interaction checks do not establish exhaustive tooltip, formatting, reset, refresh, or cross-device verification."],
+    limitations: ["Historical calendar-2025 US Reporting Carrier records do not cover every airline or every flight globally; Reporting Carrier and Marketing Carrier populations differ.", "Airlines, airports, and routes have different operating contexts. Comparisons need eligible-volume context and are not causal or risk-adjusted rankings.", "Reported delay categories describe attributed minutes, not independent causal proof. Missing arrival delay is excluded from punctuality rather than imputed as zero.", "There is no verified prior-year baseline, real-time feed, flight-delay prediction model, implemented intervention, measured cost saving, or demonstrated operational improvement.", "The Power BI Service report may require Microsoft sign-in and permission to view. The separate public Streamlit companion uses audited aggregates rather than hosting the native PBIX report.", "Documented native interaction checks do not establish exhaustive tooltip, formatting, reset, refresh, or cross-device verification."],
     sources: [
       { label: "Official source and project scope", url: `${aeroDocs}/DATA_CARD.md` },
       { label: "Source-verified business findings", url: `${aeroDocs}/BUSINESS_FINDINGS.md` },

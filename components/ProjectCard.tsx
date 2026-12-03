@@ -22,7 +22,7 @@ export function ProjectCard({
             src={project.image}
             alt={project.imageAlt}
             fill
-            sizes="(max-width: 700px) 100vw, (max-width: 1439px) 50vw, 33vw"
+            sizes="(max-width: 700px) 100vw, (max-width: 1023px) 50vw, 33vw"
           />
           <span className="preview-label">
             Explore the case study
