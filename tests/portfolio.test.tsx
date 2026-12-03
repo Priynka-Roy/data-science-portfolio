@@ -60,12 +60,12 @@ describe("Public portfolio", () => {
     expect(glance).toHaveTextContent(project.glance.finding);
   });
 
-  it("shows four featured projects in order with the exact public destinations", () => {
+  it("shows six featured projects in order with the exact public destinations", () => {
     const { container } = render(<Home />);
     const cards = [...container.querySelectorAll(".project-card")];
-    expect(cards).toHaveLength(4);
+    expect(cards).toHaveLength(6);
     expect(cards.map(card => card.querySelector(".eyebrow")?.textContent)).toEqual([
-      "01IndustrialGuard AI", "02EnerTwin AI", "03CreditRisk AI", "04ActuaryLab AI",
+      "01IndustrialGuard AI", "02EnerTwin AI", "03CreditRisk AI", "04ActuaryLab AI", "05SurvivalCare", "06AeroInsight BI",
     ]);
     expect(screen.getByRole("link", { name: /Live demo.*CreditRisk AI/ })).toHaveAttribute("href", "https://creditrisk-ai-asquvlbgrsfevfur938zrk.streamlit.app/");
     expect(screen.getByRole("link", { name: "CreditRisk AI on GitHub (opens in a new tab)" })).toHaveAttribute("href", "https://github.com/Priynka-Roy/Credit-Risk-Analytics-and-Model-Validation");
@@ -78,6 +78,8 @@ describe("Public portfolio", () => {
       "https://enertwin-industrial-energy-digital-twin-a2rgv4nwanli6udcl9egvr.streamlit.app/",
       "https://creditrisk-ai-asquvlbgrsfevfur938zrk.streamlit.app/",
       "https://actuarylab-ai-insurance-pricing-risk-hr7wfi9w5xtdycwvvyjuxp.streamlit.app/",
+      "https://survivalcare-priynka-roy.streamlit.app/",
+      "https://aeroinsight-priynka-roy.streamlit.app/",
     ]);
   });
 
@@ -176,6 +178,8 @@ describe("Public portfolio", () => {
       "Industrial-Energy-Analytics-and-Operations-Optimization",
       "Credit-Risk-Analytics-and-Model-Validation",
       "Insuarance-and-Actuarial-Analytics",
+      "Clinical-Survival-Analysis-and-Prognostic-Modeling",
+      "Airline-Operations-and-Flight-Analytics",
     ];
     projects.forEach((p,i) => {
       expect(p.github).toBe(`https://github.com/Priynka-Roy/${expected[i]}`);

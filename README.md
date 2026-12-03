@@ -14,6 +14,9 @@ The website presents statistical research and practical analytical applications 
 
 - [ActuaryLab AI — live application](https://actuarylab-ai-insurance-pricing-risk-hr7wfi9w5xtdycwvvyjuxp.streamlit.app/) · [source](https://github.com/Priynka-Roy/Insuarance-and-Actuarial-Analytics) · [case study](https://data-science-portfolio-olive.vercel.app/projects/actuarylab-ai)
 
+- [SurvivalCare — live companion](https://survivalcare-priynka-roy.streamlit.app/) · [source](https://github.com/Priynka-Roy/Clinical-Survival-Analysis-and-Prognostic-Modeling) · [case study](https://data-science-portfolio-olive.vercel.app/projects/survivalcare)
+- [AeroInsight BI — live companion](https://aeroinsight-priynka-roy.streamlit.app/) · [source](https://github.com/Priynka-Roy/Airline-Operations-and-Flight-Analytics) · [case study](https://data-science-portfolio-olive.vercel.app/projects/aeroinsight-bi)
+
 Repository links have been verified against each application’s README and source evidence. ActuaryLab’s repository currently spells its name `Insuarance-and-Actuarial-Analytics`; the link uses that actual name.
 
 IndustrialGuard provides historical equipment condition monitoring; anomaly evidence does not establish reliable failure forecasting. EnerTwin uses hypothetical workloads, tariffs, and operating constraints; modeled costs are not realized factory savings. CreditRisk uses historical Taiwan data; V2 comparisons are retrospective and simulated credit losses depend on hypothetical assumptions. ActuaryLab uses reconciled historical French motor insurance data, discloses aggregate holdout cost underprediction and uses hypothetical pricing/risk assumptions. See `docs/ACTUARYLAB_SOURCES.md` for its verified V1 evidence. See `docs/CREDITRISK_SOURCES.md` for the pinned source revision.

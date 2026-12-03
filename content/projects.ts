@@ -51,6 +51,15 @@ const actuaryLab = "https://github.com/Priynka-Roy/Insuarance-and-Actuarial-Anal
 const actuaryRevision = "726b2474f9a93aee2e99a6bebca6148584618013";
 const actuaryDocs = `${actuaryLab}/blob/${actuaryRevision}/docs`;
 
+const survivalCare = "https://github.com/Priynka-Roy/Clinical-Survival-Analysis-and-Prognostic-Modeling";
+const survivalRevision = "780aa7907fdcf2cfd811bb220c7edbcdc9974cc9";
+const survivalEvidence = `${survivalCare}/blob/${survivalRevision}`;
+const survivalDocs = `${survivalEvidence}/docs`;
+const aeroInsight = "https://github.com/Priynka-Roy/Airline-Operations-and-Flight-Analytics";
+const aeroRevision = "1f02a67ce5103dce84499d490cc7c3e23b608246";
+const aeroEvidence = `${aeroInsight}/blob/${aeroRevision}`;
+const aeroDocs = `${aeroEvidence}/docs`;
+
 export const projects: Project[] = [
   {
     slug: "industrialguard-ai",
@@ -458,6 +467,217 @@ export const projects: Project[] = [
       { label: "Project limitations", url: `${actuaryDocs}/LIMITATIONS.md` },
       { label: "OpenML frequency dataset · 41214", url: "https://www.openml.org/d/41214" },
       { label: "OpenML severity dataset · 41215", url: "https://www.openml.org/d/41215" },
+    ],
+  },
+  {
+    slug: "survivalcare",
+    name: "SurvivalCare",
+    title: "Clinical Survival Analysis & Prognostic Modeling",
+    category: "Healthcare · Clinical research · Biostatistics",
+    seoTitle: "SurvivalCare — Clinical Survival Analysis & Prognostic Modeling",
+    summary: "Historical breast cancer survival analysis in R, combining Kaplan–Meier estimation, Cox regression, assumption diagnostics, and reproducible confidence-interval simulations, with Shiny and Streamlit applications.",
+    card: {
+      title: "Clinical Survival Analysis & Prognostic Modeling",
+      description: "Historical breast cancer survival analysis with Kaplan–Meier estimation, Cox regression, and reproducible uncertainty simulations.",
+      highlights: ["686 historical patient records", "Survival estimation and Cox diagnostics"],
+      tags: ["R", "Survival Analysis", "Streamlit"],
+    },
+    glance: {
+      problem: "Estimate recurrence-free survival and investigate prognostic factors when clinical follow-up is incomplete.",
+      dataset: "survival::gbsg: 686 complete-prognostic records from a historical German node-positive breast cancer study; 299 recurrence/death events and 387 censored observations.",
+      methods: "Kaplan–Meier, Greenwood variance, normal and log-log intervals, log-rank tests, explanatory Cox regression, proportional hazards diagnostics, and Monte Carlo simulation.",
+      finding: "At 1,095 days, estimated recurrence-free survival is 0.6426 (log-log 95% CI 0.6033–0.6791). The global proportional hazards test is flagged, limiting constant hazard-ratio interpretation.",
+      technologies: ["R", "survival", "ggplot2", "Shiny", "bslib", "renv", "Python", "Streamlit"],
+    },
+    image: "/images/survivalcare.webp",
+    imageAlt: "Authentic SurvivalCare R Shiny overview showing 686 historical patients, 299 recurrence or death events, 387 censored observations and the data audit",
+    tags: ["R", "Survival analysis", "Cox regression", "Monte Carlo", "Shiny", "Streamlit"],
+    highlights: ["686 historical patients with audited follow-up", "Survival estimates with explicit censoring and uncertainty", "Cox diagnostics and reproducible interval reliability experiments"],
+    github: survivalCare,
+    live: "https://survivalcare-priynka-roy.streamlit.app/",
+    sections: [
+      {
+        title: "The clinical research question",
+        paragraphs: ["How can clinical researchers estimate recurrence-free survival and investigate prognostic factors when follow-up is incomplete? SurvivalCare connects real historical clinical data with statistical inference, assumption checks, and interactive explanation. It is an educational biostatistics project, not a clinical decision-support system or a validated patient-specific prediction tool.", "The work extends University of Turku statistics coursework on Kaplan–Meier estimation, Greenwood variance, and exponential simulations. The clinical data analysis, explanatory Cox model, diagnostics, and applications extend that foundation."],
+      },
+      {
+        title: "Historical cohort and the endpoint",
+        paragraphs: ["The survival package's gbsg dataset retains 686 of 720 participants with complete prognostic information from a 1984–1989 German study of node-positive breast cancer. Upstream complete-record selection can affect representativeness. The project audit found no missing values or duplicate patient identifiers and made no additional exclusions.", "The endpoint is time to first recurrence or death, otherwise last follow-up. It is neither overall survival nor recurrence alone. There are 299 observed recurrence/death events and 387 censored observations. Censoring means no recorded event by the last observed follow-up; it is not evidence that the event can never occur. Median observed event/censoring time is 1,084 days, not median survival."],
+      },
+      {
+        title: "Survival estimation with uncertainty",
+        paragraphs: ["Kaplan–Meier estimates combine observed event times with the changing number at risk. Greenwood variance supports direct-normal and log-log 95% confidence intervals. The analysis shows censoring marks, risk counts, and predefined hormonal-therapy, menopausal-status, and grade comparisons with exploratory log-rank tests.", "Independent, non-informative censoring is an interpretation assumption, not something established from observed follow-up alone. Normal intervals remain untruncated; undefined boundary calculations and evaluation beyond observed support stay explicit. A large log-rank p-value does not establish equality, and these multiple exploratory comparisons do not establish treatment effects."],
+        table: {
+          caption: "Overall recurrence-free survival · R analysis · log-log 95% confidence intervals",
+          columns: ["Follow-up", "Kaplan–Meier estimate", "95% interval", "At risk"],
+          rows: [
+            ["365 days", "0.9156", "0.8917–0.9344", "602"],
+            ["1,095 days", "0.6426", "0.6033–0.6791", "333"],
+            ["1,825 days", "0.4916", "0.4458–0.5358", "123"],
+          ],
+        },
+      },
+      {
+        title: "An explanatory Cox model",
+        paragraphs: ["The prespecified model includes age per 10 years, tumor size per 10 mm, grade II/III versus grade I, log₂(nodes + 1), and hormonal therapy versus none. Efron handling addresses tied event times. A one-unit increase in log₂(nodes + 1) doubles nodes + 1; it does not simply double the untransformed node count.", "Hazard ratios describe modeled conditional instantaneous event hazards, not recurrence probabilities or risk ratios. The reported estimates are adjusted associations, not causal treatment effects. Their interpretation depends on functional-form and proportional hazards assumptions."],
+        table: {
+          caption: "Selected adjusted Cox associations · constant hazard ratios have limited interpretation because non-proportional hazards is flagged",
+          columns: ["Contrast", "Hazard ratio", "95% interval"],
+          rows: [
+            ["Grade III versus Grade I", "2.624", "1.568–4.393"],
+            ["Doubling nodes + 1", "1.561", "1.395–1.748"],
+            ["Hormonal therapy versus none", "0.686", "0.533–0.882"],
+          ],
+        },
+      },
+      {
+        title: "Diagnostics change the interpretation",
+        paragraphs: ["The global proportional hazards diagnostic is flagged (p = 0.00215); age and grade also show evidence of non-proportional hazards. Constant hazard ratios therefore cannot be treated as stable effects throughout follow-up. Scaled Schoenfeld residual plots and tests make this limitation visible.", "A grade-stratified sensitivity analysis allows separate baseline hazards by grade, but still flags age non-proportionality (p = 0.00715). It does not repair every model assumption. Aggregate influence summaries report stability diagnostics without exposing patient records. No externally validated individual prognosis is claimed."],
+      },
+      {
+        title: "A Monte Carlo reliability study",
+        paragraphs: ["The new R baseline uses 2,000 replicates, n = 100, independent exponential event and censoring rates 0.1 and 0.05, evaluation time 5 in simulation units, seed 20261101, and nominal 95% confidence. Simulation time units are distinct from clinical days.", "All baseline intervals were defined and supported. Fourteen further scenarios vary sample size, follow-up time, and censoring intensity. Defined-interval coverage, success across all replicates, unsupported follow-up, and Monte Carlo standard errors are reported separately. These results assess interval reliability under specified data-generating assumptions; they do not establish universal superiority.", "The baseline values below come from the current implementation. Original coursework coverage figures are historical results from a different run, not the current project estimates. The Streamlit lab uses NumPy's random generator; the same numeric seed does not reproduce the R draws."],
+        table: {
+          caption: "Current R baseline · 2,000 replicates · nominal coverage 95%",
+          columns: ["Interval method", "Empirical coverage", "Monte Carlo SE", "Mean width"],
+          rows: [
+            ["Direct normal", "0.9480", "0.00496", "0.2039"],
+            ["Log-log", "0.9585", "0.00446", "0.2030"],
+          ],
+        },
+      },
+      {
+        title: "R analysis, Shiny application, public companion",
+        paragraphs: ["R is the primary analytical language. survival, ggplot2, Shiny, bslib, and renv support the statistical pipeline, six-section original application, and reproducible environment. The original interface connects clinical overview, survival exploration, prognostic factors, model diagnostics, statistical reliability, and methods.", "The public Python Streamlit companion serves the R-generated aggregate clinical results and survival curves, with Plotly views and a bounded interactive NumPy simulation. It is a separate implementation, not a deployment of Shiny inside Streamlit. The live-app links open this companion. No patient uploads, identifiers, or raw clinical records are served."],
+        visual: {
+          src: "/images/survivalcare-analysis.webp",
+          alt: "Authentic SurvivalCare R Shiny survival explorer showing a Kaplan–Meier curve with confidence bands and censoring marks",
+          caption: "Original R Shiny survival explorer. The public Streamlit companion is a separate interface to the R-generated aggregate evidence.",
+        },
+      },
+    ],
+    results: [
+      { value: "686", label: "Historical patient records", note: "299 recurrence/death events; 387 censored observations. Upstream complete-record cohort." },
+      { value: "0.6426", label: "Survival estimate at 1,095 days", note: "Recurrence-free survival; log-log 95% CI 0.6033–0.6791; 333 at risk." },
+      { value: "2,000", label: "Replicates per R scenario", note: "Current baseline coverage: 0.9480 normal and 0.9585 log-log under the specified exponential assumptions." },
+    ],
+    architecture: ["Audited survival::gbsg cohort and explicit recurrence-or-death endpoint", "Reproducible R survival estimates, intervals, group comparisons, and Cox diagnostics", "Seeded R baseline and scenario simulations with support and availability denominators", "Six-section R Shiny analytical application and versioned aggregate evidence", "Python Streamlit companion serving R-generated clinical artifacts and a bounded NumPy simulation"],
+    limitations: ["Historical German node-positive breast cancer data and upstream complete-record selection do not establish modern clinical validity or representativeness.", "The endpoint combines recurrence or death; it is neither overall survival nor recurrence alone. Independent censoring is assumed and late estimates have fewer patients at risk.", "Proportional hazards is flagged globally and for age and grade. Constant hazard ratios have limited interpretation; grade stratification retains evidence of age non-proportionality.", "Modeled associations and exploratory group comparisons are not causal treatment effects. No external patient-level prediction validation is claimed.", "Monte Carlo coverage depends on the specified event/censoring assumptions, sample sizes, and evaluation times; no universally superior interval method is established.", "This educational application does not provide medical advice, diagnosis, treatment selection, or clinical decision support."],
+    sources: [
+      { label: "Clinical dataset and endpoint", url: `${survivalDocs}/DATA_CARD.md` },
+      { label: "Computed survival estimates", url: `${survivalEvidence}/artifacts/overall_survival.csv` },
+      { label: "Adjusted Cox associations", url: `${survivalEvidence}/artifacts/cox_hazard_ratios.csv` },
+      { label: "Proportional hazards diagnostics", url: `${survivalEvidence}/artifacts/ph_tests.csv` },
+      { label: "Current R baseline simulation", url: `${survivalEvidence}/artifacts/baseline_simulation.csv` },
+      { label: "Simulation scenarios", url: `${survivalEvidence}/artifacts/simulation_scenarios.csv` },
+      { label: "Limitations and responsible use", url: `${survivalDocs}/LIMITATIONS.md` },
+      { label: "Streamlit implementation and deployment", url: `${survivalDocs}/STREAMLIT_DEPLOYMENT.md` },
+      { label: "Official survival::gbsg documentation", url: "https://stat.ethz.ch/R-manual/R-devel/library/survival/html/gbsg.html" },
+    ],
+  },
+  {
+    slug: "aeroinsight-bi",
+    name: "AeroInsight BI",
+    title: "Airline Operational Performance & Flight Delay Intelligence",
+    category: "Aviation · Airlines · Business intelligence",
+    seoTitle: "AeroInsight BI — Airline Operations & Flight Delay Intelligence",
+    summary: "Native Power BI analysis of 7,001,619 historical US reporting-carrier flights in 2025, using Power Query ETL, a star schema, 34 DAX measures, and a public Streamlit analytics companion.",
+    card: {
+      title: "Airline Operations & Flight Delay Intelligence",
+      description: "Power BI analysis of 7 million reported flights, combining Power Query, DAX, airline benchmarking, and operational trends.",
+      highlights: ["7.0 million reported flights", "Five-page Power BI operations report"],
+      tags: ["Power BI", "DAX", "Streamlit"],
+    },
+    glance: {
+      problem: "Use historical flight records to monitor punctuality, investigate disruption, and compare operational reliability with volume context.",
+      dataset: "US BTS Reporting Carrier On-Time Performance, January–December 2025: 7,001,619 reported flights and 6,879,484 arrival-eligible records.",
+      methods: "Official-source ingestion, Power Query ETL, star-schema modeling, 34 explicit DAX measures, airline/airport/route comparisons, and source-to-model reconciliation.",
+      finding: "Source-verified on-time arrival rate is 77.69%; 102,876 flights were cancelled and 19,258 diverted. Historical patterns support investigation, not claims of improved operations.",
+      technologies: ["Power BI Desktop", "Power Query M", "DAX", "Data modeling", "Python", "Streamlit"],
+    },
+    image: "/images/aeroinsight-bi.webp",
+    imageAlt: "Authentic AeroInsight BI Power BI Desktop executive overview with annual flight KPIs, monthly punctuality and reporting-carrier comparisons",
+    tags: ["Power BI", "Power Query", "DAX", "Star schema", "Business intelligence", "Streamlit"],
+    highlights: ["7,001,619 official 2025 reporting-carrier flight records", "34 explicit DAX measures across five report pages", "240 production reconciliation, integrity, and ranking checks"],
+    github: aeroInsight,
+    live: "https://aeroinsight-priynka-roy.streamlit.app/",
+    sections: [
+      {
+        title: "The airline operations question",
+        paragraphs: ["How can airlines and airports use historical flight performance records to monitor punctuality, investigate disruption, and compare operational reliability? AeroInsight BI connects flight volumes, delays, cancellations, diversions, and operating context in a native Microsoft Power BI report.", "This is historical descriptive business intelligence, not real-time flight tracking or a flight-delay prediction model. Its findings identify patterns and questions for further investigation; they do not demonstrate reduced delays, lower costs, or implemented operational improvements."],
+      },
+      {
+        title: "Official data and population boundaries",
+        paragraphs: ["The project ingests all twelve monthly 2025 archives from the US Department of Transportation's Bureau of Transportation Statistics Reporting Carrier On-Time Performance dataset. Source retrieval records, schema checks, file sizes, and hashes make the inputs reviewable. Reporting Carrier coverage differs from Marketing Carrier coverage and does not represent every flight worldwide.", "There are 6,879,485 ordinary completed flights. One completed flight has missing arrival delay, leaving 6,879,484 arrival-eligible records. Missing delay remains missing; it is never filled with zero or silently counted as on time."],
+        table: {
+          caption: "Source-reconciled 2025 Reporting Carrier population",
+          columns: ["Population", "Records", "Interpretation"],
+          rows: [
+            ["All reported flights", "7,001,619", "Denominator for cancellation and diversion rates"],
+            ["Cancelled", "102,876", "1.47% of all reported flights"],
+            ["Diverted", "19,258", "0.28% of all reported flights"],
+            ["Arrival-eligible", "6,879,484", "Completed with observed arrival delay"],
+            ["On-time eligible arrivals", "5,344,846", "77.69% of eligible arrivals"],
+            ["Eligible arrivals delayed 15+ minutes", "1,534,638", "22.31% of eligible arrivals"],
+          ],
+        },
+      },
+      {
+        title: "Power Query ETL and a star-schema model",
+        paragraphs: ["Power Query M performs folder-based ingestion, cleaning, explicit validation, and transformation of the official source records. Independent streaming audits and reference CSV aggregates provide a separate reconciliation path; they do not replace the native Power Query ETL.", "The flight fact table connects to date, reporting-airline, origin-airport, and destination-airport dimensions through single-direction many-to-one relationships. Separate airport roles distinguish departure and arrival context. Two disconnected parameter tables independently control minimum eligible volume and Top N rankings. Native PBIP, TMDL, and PBIR definitions preserve the Power BI implementation."],
+      },
+      {
+        title: "DAX measures with explicit denominators",
+        paragraphs: ["Thirty-four explicit DAX measures cover status counts, eligible punctuality, signed and positive delay, reported attribution, missingness, month-over-month comparisons, and volume-aware rankings. Arrival punctuality uses completed flights with observed delay: below 15 minutes is on time, and exactly 15 minutes is delayed. Cancellation and diversion rates use all reported records.", "Mean signed arrival delay is 8.50 minutes and includes early arrivals; mean positive delay among flights arriving after schedule is 45.95 minutes. Zero denominators return BLANK. Prior-month comparisons stay within the available 2025 period; there is no verified 2024 baseline. Reported delay categories retain missingness and show reporting coverage."],
+      },
+      {
+        title: "Five pages for operational investigation",
+        paragraphs: ["The five primary pages are Executive overview, Airline performance, Airport & route intelligence, Delay & disruption, and Operational trends. Native slicers, cards, charts, and tables connect flight volume to punctuality and disruption. Two hidden helpers provide directed-route drill-through and a punctuality tooltip.", "Airline and airport comparisons keep eligible-flight denominators visible. Minimum-volume controls reduce the risk of emphasizing tiny groups, but do not adjust for route mix, seasonality, or operating conditions. Native interaction evidence includes January filtering, airport reset behavior, and ABE → BNA route drill-through with 67 flights. Other interaction definitions should not be mistaken for exhaustively tested behavior."],
+        visual: {
+          src: "/images/aeroinsight-routes.webp",
+          alt: "Authentic AeroInsight BI Power BI Desktop airport and directed-route intelligence page with airport filters, rankings and route performance tables",
+          caption: "Native Power BI Desktop report: airport and route intelligence. The public Streamlit companion serves audited aggregates rather than hosting this native report.",
+        },
+      },
+      {
+        title: "Historical patterns, not operational impact",
+        paragraphs: ["July's on-time rate is 71.11%, compared with 83.37% in September. January has a 3.02% cancellation rate. These are descriptive monthly patterns, not evidence that a specific intervention changed performance. The source documentation also reports carrier comparisons and directed-route rankings with explicit minimum volumes.", "Five reported delay categories—Carrier, Weather, NAS, Security, and Late Aircraft—describe attributed delay minutes among eligible arrivals at least 15 minutes late. Fields are complete for all 1,534,638 such arrivals in the audited sources. Reported attribution is not independently established causal proof, and its applicability differs outside that population."],
+        table: {
+          caption: "Selected source-verified monthly rates · differing denominators retained",
+          columns: ["2025 month", "On-time / eligible arrivals", "Cancelled / all reported flights"],
+          rows: [
+            ["January", "81.21%", "3.02%"],
+            ["July", "71.11%", "2.45%"],
+            ["September", "83.37%", "0.51%"],
+          ],
+        },
+      },
+      {
+        title: "Reconciliation before interpretation",
+        paragraphs: ["The populated native model passed 201 annual, monthly, and carrier reconciliation checks plus 39 integrity, control, and ranking checks: 240 production checks in total. Evidence covers dimension uniqueness, foreign-key coverage, independent parameters, empty denominators, carrier ranks, and route metrics against independently audited aggregates.", "These executed checks support consistency of this implementation. They are not independent external certification or validation of future operational outcomes. Tooltip hover, conditional cell colors, every page reset, and controlled full-refresh/latency benchmarks were not all verified, as the source status record explains."],
+      },
+      {
+        title: "Native Power BI and a public Streamlit companion",
+        paragraphs: ["Power BI Desktop, Power Query M, the star-schema semantic model, and DAX form the primary project. The Python Streamlit companion makes the audited reference aggregates publicly explorable without downloading the multi-gigabyte raw sources or installing Power BI.", "The live-app button opens the Streamlit companion. It does not host a native PBIX report and is not evidence of Power BI Service publication. Companion controls apply to the individual aggregate view; they do not offer arbitrary joint month, airline, and airport filtering. The native report retains its richer model-based filtering architecture."],
+      },
+    ],
+    results: [
+      { value: "7,001,619", label: "Reported flights analyzed", note: "Official US BTS Reporting Carrier records; calendar 2025." },
+      { value: "77.69%", label: "Source-verified on-time rate", note: "5,344,846 on-time arrivals / 6,879,484 eligible arrivals; missing delay excluded." },
+      { value: "34", label: "Explicit DAX measures", note: "Five primary Power BI pages; 240 production reconciliation, integrity, and ranking checks." },
+    ],
+    architecture: ["Twelve official BTS source archives with schema, hash, and retrieval evidence", "Power Query M ingestion, transformation, and record validation", "Flight fact, four dimensions, and independent minimum-volume/Top-N parameters", "34 explicit DAX measures and five native Power BI report pages", "Independent source aggregates and 240 production reconciliation/integrity/rank checks", "Python Streamlit companion serving committed aggregates for public exploration"],
+    limitations: ["Historical calendar-2025 US Reporting Carrier records do not cover every airline or every flight globally; Reporting Carrier and Marketing Carrier populations differ.", "Airlines, airports, and routes have different operating contexts. Comparisons need eligible-volume context and are not causal or risk-adjusted rankings.", "Reported delay categories describe attributed minutes, not independent causal proof. Missing arrival delay is excluded from punctuality rather than imputed as zero.", "There is no verified prior-year baseline, real-time feed, flight-delay prediction model, implemented intervention, measured cost saving, or demonstrated operational improvement.", "The public application is a Streamlit companion using audited aggregates, not a native PBIX host. No Power BI Service publication is claimed.", "Documented native interaction checks do not establish exhaustive tooltip, formatting, reset, refresh, or cross-device verification."],
+    sources: [
+      { label: "Official source and project scope", url: `${aeroDocs}/DATA_CARD.md` },
+      { label: "Source-verified business findings", url: `${aeroDocs}/BUSINESS_FINDINGS.md` },
+      { label: "KPI definitions and denominators", url: `${aeroDocs}/KPI_DEFINITIONS.md` },
+      { label: "Star-schema data model", url: `${aeroDocs}/DATA_MODEL.md` },
+      { label: "DAX measure source", url: `${aeroEvidence}/dax/measures.dax` },
+      { label: "Production validation evidence", url: `${aeroDocs}/VALIDATION.md` },
+      { label: "Verified delivery status and limits", url: `${aeroDocs}/STATUS.md` },
+      { label: "Public companion implementation", url: `${aeroDocs}/STREAMLIT_DEPLOYMENT.md` },
+      { label: "Official BTS data archives", url: "https://transtats.bts.gov/PREZIP/" },
     ],
   },
 ];
