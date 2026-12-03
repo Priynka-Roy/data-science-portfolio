@@ -1,7 +1,7 @@
 [
   {
     "source": "survival-analysis.jpg",
-    "output": "public/images/survivalcare.webp",
+    "output": "public/images/survivalcare-20261203.webp",
     "width": 1264,
     "height": 711,
     "source_sha256": "3500f2a4cea26e4d91b5371858288ae385ec951a06c05653616307170323d110",
@@ -18,7 +18,7 @@
   },
   {
     "source": "survival-analysis.jpg",
-    "output": "public/images/survivalcare-analysis.webp",
+    "output": "public/images/survivalcare-analysis-20261203.webp",
     "width": 1264,
     "height": 1539,
     "source_sha256": "3500f2a4cea26e4d91b5371858288ae385ec951a06c05653616307170323d110",
@@ -30,7 +30,7 @@
   },
   {
     "source": "aero-overview.png",
-    "output": "public/images/aeroinsight-bi.webp",
+    "output": "public/images/aeroinsight-bi-20261203.webp",
     "width": 2400,
     "height": 1517,
     "source_sha256": "e71781a84e783dea0cb9d8966831fd14df99f2f5f87e563f6c39de91e4facc34",
@@ -42,7 +42,7 @@
   },
   {
     "source": "aero-routes.png",
-    "output": "public/images/aeroinsight-routes.webp",
+    "output": "public/images/aeroinsight-routes-20261203.webp",
     "width": 2400,
     "height": 1517,
     "source_sha256": "b793bcb928da3bf3825edae7e7a3ef2308df15fa453877f3836bfeab664901e0",
