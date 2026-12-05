@@ -19,7 +19,7 @@ vi.mock("next/image", () => ({
 
 const expected = [
   { slug: "survivalcare", name: "SurvivalCare", repo: "Clinical-Survival-Analysis-and-Prognostic-Modeling", live: "https://survivalcare-priynka-roy.streamlit.app/" },
-  { slug: "aeroinsight-bi", name: "AeroInsight BI", repo: "Airline-Operations-and-Flight-Analytics", live: "https://app.powerbi.com/groups/me/reports/b063b455-0360-40f8-b92c-4eeaa0944c86/overview?experience=power-bi" },
+  { slug: "aeroinsight-bi", name: "AeroInsight BI", repo: "Airline-Operations-and-Flight-Analytics", live: "https://app.powerbi.com/view?r=eyJrIjoiMDlhODAwNTUtNDlkNC00MjQ1LThlNWYtOTEwY2VjM2UxNWI5IiwidCI6ImU3ODg5YmJkLTdjZDgtNGVlZS05ZDA3LTE4ZDA1ZjlmNDhjMSIsImMiOjh9&pageName=overview" },
 ];
 
 describe("Source-backed expansion to six projects", () => {
@@ -92,7 +92,7 @@ describe("Source-backed expansion to six projects", () => {
   it("retains airline denominator contracts and distinguishes native BI from its companion", () => {
     const aviation = projects.find(p=>p.slug==="aeroinsight-bi")!;
     const text = JSON.stringify(aviation);
-    for (const phrase of ["7,001,619", "102,876", "19,258", "6,879,484", "5,344,846", "77.69%", "34", "240", "Power Query", "DAX", "star-schema", "Reporting Carrier", "Marketing Carrier", "One completed flight", "exactly 15 minutes", "not host a native PBIX report", "published native Power BI Service report", "Microsoft sign-in and report access may be required"]) {
+    for (const phrase of ["7,001,619", "102,876", "19,258", "6,879,484", "5,344,846", "77.69%", "34", "240", "Power Query", "DAX", "star-schema", "Reporting Carrier", "Marketing Carrier", "One completed flight", "exactly 15 minutes", "not host a native PBIX report", "published native Power BI Service report", "The public Publish to web report opens without Microsoft sign-in or a Power BI license"]) {
       expect(text).toContain(phrase);
     }
     expect(aviation.card.tags[0]).toBe("Power BI");

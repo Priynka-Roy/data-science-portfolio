@@ -79,7 +79,7 @@ describe("Public portfolio", () => {
       "https://creditrisk-ai-asquvlbgrsfevfur938zrk.streamlit.app/",
       "https://actuarylab-ai-insurance-pricing-risk-hr7wfi9w5xtdycwvvyjuxp.streamlit.app/",
       "https://survivalcare-priynka-roy.streamlit.app/",
-      "https://app.powerbi.com/groups/me/reports/b063b455-0360-40f8-b92c-4eeaa0944c86/overview?experience=power-bi",
+      "https://app.powerbi.com/view?r=eyJrIjoiMDlhODAwNTUtNDlkNC00MjQ1LThlNWYtOTEwY2VjM2UxNWI5IiwidCI6ImU3ODg5YmJkLTdjZDgtNGVlZS05ZDA3LTE4ZDA1ZjlmNDhjMSIsImMiOjh9&pageName=overview",
     ]);
   });
 
